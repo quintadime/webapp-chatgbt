@@ -1,93 +1,12 @@
 <!doctype html>
-<html lang="it">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Budget Reset — Gratis</title>
-<meta name="description" content="Budget Reset: il sistema semplice per capire dove finiscono i tuoi soldi e iniziare a costruire un margine ogni mese.">
-<style>
-:root{--bg:#1A1A1A;--text:#fff;--accent:#C8F135;--muted:#888;--card:#242424;--line:#343434}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}
-.wrap{width:min(1080px,92%);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.logo{font-size:22px;font-weight:900;letter-spacing:.03em}.logo span{color:var(--accent)}
-.btn{display:inline-block;padding:14px 18px;border-radius:10px;background:var(--accent);color:#111;font-weight:900;text-decoration:none;border:0;cursor:pointer}.ghost{background:transparent;color:#fff;border:1px solid var(--line)}
-.hero{padding:72px 0 70px}.kicker{color:var(--accent);font-weight:900;letter-spacing:.12em;font-size:.8rem}h1{font-size:clamp(2.8rem,7vw,5.4rem);line-height:.95;letter-spacing:-.05em;max-width:900px;margin:18px 0}.lead{font-size:1.18rem;color:#ddd;max-width:760px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:76px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}.card strong{display:block;margin-bottom:8px;font-size:1.08rem}.muted{color:var(--muted)}
-.capture{padding:34px;border-radius:18px;border:1px solid var(--line);background:#202020;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin-bottom:76px}.capture h2{margin:5px 0 10px;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.05}.form{display:grid;gap:10px}.form input{width:100%;padding:14px;border-radius:10px;border:1px solid #444;background:#111;color:#fff;font-size:1rem;outline:none}.form input:focus{border-color:var(--accent)}.consent{font-size:.82rem;color:#999;line-height:1.35}.status{min-height:20px;font-size:.9rem;color:var(--muted)}
-.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem}@media(max-width:760px){.grid,.capture{grid-template-columns:1fr}.nav .btn{padding:11px 13px}.hero{padding-top:42px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<nav class="nav"><div class="logo">BUDGET <span>RESET</span></div><a class="btn" href="#lead-magnet">RICEVI GRATIS →</a></nav>
-
-<header class="hero">
-<div class="kicker">BUDGET RESET SOLO</div>
-<h1>Dove finiscono davvero i tuoi soldi?</h1>
-<p class="lead">Un sistema semplice per capire il tuo mese, registrare le spese, impostare obiettivi e sapere quanto puoi davvero spendere.</p>
-<div class="actions"><a class="btn" href="#lead-magnet">RICEVI IL BUDGET RESET GRATIS →</a></div>
-</header>
-
-<section class="grid">
-<div class="card"><strong>01 — Capisci</strong><span class="muted">Inserisci entrate e spese e guarda il tuo budget disponibile.</span></div>
-<div class="card"><strong>02 — Decidi</strong><span class="muted">Crea un obiettivo giornaliero, settimanale o mensile.</span></div>
-<div class="card"><strong>03 — Controlla</strong><span class="muted">Fai una review di cinque minuti e correggi una cosa alla volta.</span></div>
-</section>
-
-<section id="lead-magnet" class="capture">
-<div>
-<div class="kicker">BUDGET RESET — GRATIS</div>
-<h2>Ricevi il tuo Budget Reset gratuito.</h2>
-<p class="muted">Inserisci la tua email e ti prepariamo l'accesso al lead magnet. Nessun Excel, nessun abbonamento.</p>
-</div>
-<form class="form" id="leadForm">
-<input type="email" id="email" name="email" placeholder="La tua email" autocomplete="email" required>
-<label class="consent"><input type="checkbox" id="consent" required> Accetto di ricevere il Budget Reset e le comunicazioni collegate al percorso. Potrai cancellarti in qualsiasi momento.</label>
-<button class="btn" type="submit">MANDAMI IL BUDGET RESET →</button>
-<div class="status" id="status"></div>
-</form>
-</section>
-</div>
-<footer class="footer"><div class="wrap">BUDGET RESET • Sistema gratuito • I dati della web app vengono salvati nel browser dell'utente.</div></footer>
-
-<script>
-// Questo form è già predisposto per il collegamento a Resend tramite un endpoint/serverless.
-// Non inserire mai la API key Resend nel codice client o in GitHub.
-const LEAD_ENDPOINT = '';
-
-const form=document.getElementById('leadForm');
-const statusEl=document.getElementById('status');
-form.addEventListener('submit',async function(e){
-  e.preventDefault();
-  const email=document.getElementById('email').value.trim();
-  const consent=document.getElementById('consent').checked;
-  if(!email || !consent) return;
-
-  if(!LEAD_ENDPOINT){
-    statusEl.textContent='Modulo pronto. Il collegamento a Resend verrà attivato quando configureremo l’endpoint di invio.';
-    return;
-  }
-
-  const params=new URLSearchParams(location.search);
-  const payload={
-    email,
-    consent:true,
-    utm_source:params.get('utm_source')||'',
-    utm_medium:params.get('utm_medium')||'',
-    utm_campaign:params.get('utm_campaign')||'',
-    utm_content:params.get('utm_content')||'',
-    utm_term:params.get('utm_term')||''
-  };
-
-  const button=form.querySelector('button');
-  button.disabled=true; button.textContent='INVIO...';
-  try{
-    const r=await fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-    if(!r.ok) throw new Error('Request failed');
-    window.location.href='thank-you.html';
-  }catch(err){
-    statusEl.textContent='Non siamo riusciti a completare l’invio. Riprova tra poco.';
-    button.disabled=false; button.textContent='MANDAMI IL BUDGET RESET →';
-  }
-});
-</script>
-</body></html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Video UGC personalizzati | Quinta Dimensione Agency</title><meta name="description" content="Video pubblicitari UGC personalizzati da 10 secondi, a partire da 99 euro."><style>
+:root{--bg:#101010;--panel:#1c1c1c;--lime:#d9ff32;--muted:#bcbcbc;--line:#363636}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:white;font:16px/1.6 system-ui,sans-serif}a{color:inherit} .wrap{width:min(1120px,92%);margin:auto}nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}.logo{font-weight:900;letter-spacing:.04em;line-height:1.2}.logo small{display:block;color:var(--lime);letter-spacing:.22em}.btn{display:inline-block;background:var(--lime);color:#101010;padding:14px 22px;border-radius:8px;font-weight:800;text-decoration:none;border:0;cursor:pointer}.btn:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}.hero{display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:48px;padding:80px 0}h1,h2,h3,p{margin:0 0 16px}h1{font-size:clamp(2.8rem,6.5vw,5.6rem);line-height:1;letter-spacing:-.065em}h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.08;letter-spacing:-.045em}em{color:var(--lime);font-style:normal}.eyebrow{color:var(--lime);font-size:.78rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.lead{font-size:1.2rem;color:var(--muted);max-width:620px}.price{font-size:2.6rem;font-weight:900;letter-spacing:-.04em}.poster{aspect-ratio:9/16;max-width:290px;width:100%;margin:auto;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#30362a,#151515 65%);display:flex;flex-direction:column;justify-content:space-between;padding:25px}.poster strong{font-size:2.5rem;line-height:1.05}.muted{color:var(--muted)}section{padding:64px 0;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:26px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.card.feature{border:2px solid var(--lime)}.card .btn{display:block;text-align:center;margin-top:20px}.tag{color:var(--lime);font-weight:800;font-size:.8rem}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.steps b{color:var(--lime);font-size:2rem}.strip{display:flex;flex-wrap:wrap;gap:12px 30px;color:var(--muted);padding-bottom:28px}details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:700}details p{margin:12px 0 0;color:var(--muted)}footer{padding:32px 0;color:var(--muted);border-top:1px solid var(--line)}.note{font-size:.85rem;color:var(--muted)}@media(max-width:760px){.hero,.grid,.steps{grid-template-columns:1fr}.hero{padding:48px 0;gap:28px}section{padding:44px 0}nav .btn{padding:10px 12px;font-size:.85rem}.poster{max-width:240px}.steps{gap:12px}}
+</style></head><body><div class="wrap"><nav><div class="logo">QUINTA DIMENSIONE<small>AGENCY</small></div><a class="btn" href="#pacchetti">Scopri i pacchetti</a></nav>
+<header class="hero"><div><p class="eyebrow">Creative studio · Video UGC</p><h1>Il tuo prodotto.<br>Il nostro video.<br><em>La tua prossima vendita.</em></h1><p class="lead">Video pubblicitari personalizzati in stile UGC, progettati per catturare l'attenzione e raccontare il tuo prodotto in soli 10 secondi.</p><p>A partire da <span class="price">99 €</span></p><a class="btn" href="#pacchetti">Crea il tuo video UGC</a></div><div class="poster"><span class="eyebrow">Formato verticale 9:16</span><strong>10 secondi.<br><em>Un messaggio.</em></strong><span class="note">Anteprima grafica · video dimostrativo da inserire</span></div></header>
+<div class="strip"><span>10 secondi</span><span>Formato MP4 · 9:16</span><span>Creatività personalizzata</span><span>Social e campagne Ads</span></div>
+<section><p class="eyebrow">Il problema</p><h2>Prima di vendere, devi fermare lo scroll.</h2><p class="lead">Un prodotto interessante non basta se il pubblico passa oltre. Costruiamo creatività attorno a un problema concreto, una dimostrazione e un invito all'azione.</p><div class="grid"><article class="card"><h3>Hook iniziale</h3><p class="muted">Un'apertura pensata per attirare il pubblico giusto.</p></article><article class="card"><h3>Il prodotto protagonista</h3><p class="muted">Una scena costruita sulle caratteristiche e sui benefici reali.</p></article><article class="card"><h3>CTA finale</h3><p class="muted">Un invito coerente con il tuo obiettivo commerciale.</p></article></div></section>
+<section id="portfolio"><p class="eyebrow">Creatività</p><h2>Tre modi di raccontare il tuo prodotto.</h2><div class="grid"><article class="card"><h3>Problema e soluzione</h3><p class="muted">Una situazione quotidiana in cui il cliente si riconosce.</p></article><article class="card"><h3>Meme e dialoghi</h3><p class="muted">Una scena ironica, naturale e memorabile.</p></article><article class="card"><h3>Demo e unboxing</h3><p class="muted">Il prodotto mostrato in azione.</p></article></div><p class="note">Portfolio video in preparazione.</p></section>
+<section><p class="eyebrow">Il processo</p><h2>Dal prodotto al video.</h2><div class="steps"><div><b>01</b><h3>Scegli</h3><p class="muted">Seleziona il pacchetto.</p></div><div><b>02</b><h3>Invia</h3><p class="muted">Condividi foto, link e informazioni del prodotto.</p></div><div><b>03</b><h3>Creiamo</h3><p class="muted">Script, personaggi, hook e CTA con produzione assistita da AI.</p></div><div><b>04</b><h3>Ricevi</h3><p class="muted">Video MP4 verticale pronto per i social.</p></div></div></section>
+<section id="pacchetti"><p class="eyebrow">Investimento</p><h2>Una creatività o un intero test.</h2><div class="grid"><article class="card"><h3>Starter</h3><div class="price">99 €</div><p>1 video personalizzato</p><p class="muted">99 € a video. Per iniziare a testare.</p><a class="btn" href="#contatto" data-plan="Starter">Scegli Starter</a></article><article class="card feature"><span class="tag">CONSIGLIATO</span><h3>Performance</h3><div class="price">249 €</div><p>3 video personalizzati</p><p class="muted">83 € a video. Risparmi 48 € rispetto ai singoli video.</p><a class="btn" href="#contatto" data-plan="Performance">Scegli Performance</a></article><article class="card"><h3>Scale</h3><div class="price">699 €</div><p>10 video personalizzati</p><p class="muted">69,90 € a video. Risparmi 291 € rispetto ai singoli video.</p><a class="btn" href="#contatto" data-plan="Scale">Scegli Scale</a></article></div><p class="note">Bozza commerciale: trattamento IVA, revisioni e tempi di consegna da confermare prima della vendita.</p></section>
+<section><p class="eyebrow">FAQ</p><h2>Domande frequenti.</h2><details><summary>Quanto dura il video?</summary><p>10 secondi, in formato verticale 9:16 MP4.</p></details><details><summary>Quale materiale devo fornire?</summary><p>Foto del prodotto, link, caratteristiche, pubblico e obiettivo della campagna.</p></details><details><summary>Come vengono realizzati i video?</summary><p>Utilizziamo produzione assistita da intelligenza artificiale e creatività personalizzata in stile UGC.</p></details><details><summary>Garantite vendite?</summary><p>No. I risultati dipendono anche da offerta, pubblico, distribuzione e campagna.</p></details></section>
+<section id="contatto"><p class="eyebrow">Inizia da qui</p><h2 id="selected">Crea il tuo prossimo video.</h2><p class="lead">Il checkout e il modulo di invio materiali saranno disponibili dopo la configurazione del servizio.</p><a class="btn" href="#pacchetti">Torna ai pacchetti</a></section></div><footer><div class="wrap">Quinta Dimensione Agency · Anteprima non destinata alla vendita<br><small>Informative legali e dati societari da completare prima della pubblicazione.</small></div></footer><script>document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('selected').textContent='Hai scelto '+a.dataset.plan+'.'}));</script></body></html>
